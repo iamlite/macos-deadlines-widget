@@ -56,7 +56,8 @@ struct CountdownText: View {
         .fontWeight(.bold)
         .monospacedDigit()
         .multilineTextAlignment(.trailing)
-        .fixedSize()
+        .lineLimit(1)
+        .frame(width: 124, alignment: .trailing)
     }
 }
 

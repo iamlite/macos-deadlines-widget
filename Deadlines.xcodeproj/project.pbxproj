@@ -278,7 +278,7 @@
 				CODE_SIGN_ENTITLEMENTS = DeadlinesApp/DeadlinesApp.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DeadlinesApp/Info.plist;
@@ -287,7 +287,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = me.tariel.deadlines;
 				PRODUCT_NAME = Deadlines;
 				SWIFT_VERSION = 5.0;
@@ -300,7 +300,7 @@
 				CODE_SIGN_ENTITLEMENTS = DeadlinesApp/DeadlinesApp.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DeadlinesApp/Info.plist;
@@ -309,7 +309,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = me.tariel.deadlines;
 				PRODUCT_NAME = Deadlines;
 				SWIFT_VERSION = 5.0;
@@ -323,7 +323,7 @@
 				CODE_SIGN_ENTITLEMENTS = DeadlinesWidget/DeadlinesWidget.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DeadlinesWidget/Info.plist;
@@ -332,7 +332,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = me.tariel.deadlines.widget;
 				PRODUCT_NAME = DeadlinesWidgetExtension;
 				SKIP_INSTALL = YES;
@@ -347,7 +347,7 @@
 				CODE_SIGN_ENTITLEMENTS = DeadlinesWidget/DeadlinesWidget.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DeadlinesWidget/Info.plist;
@@ -356,7 +356,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = me.tariel.deadlines.widget;
 				PRODUCT_NAME = DeadlinesWidgetExtension;
 				SKIP_INSTALL = YES;
