@@ -64,8 +64,23 @@ struct CountdownText: View {
 struct DeadlineRow: View {
     let item: Deadline
 
+    /// SF Symbol for the feed's kind: assignments are documents, exams are
+    /// graduation, plain dates (the flight home) are travel.
+    private var iconName: String {
+        switch item.kind {
+        case "Assignment": return "doc.text"
+        case "Exam": return "graduationcap"
+        case "Date": return "airplane"
+        default: return "calendar"
+        }
+    }
+
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: iconName)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .frame(width: 20, alignment: .center)
             VStack(alignment: .leading, spacing: 1) {
                 Text(item.title)
                     .font(.subheadline)
@@ -122,6 +137,7 @@ struct DeadlinesWidgetView: View {
             Text("Next deadline")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .padding(.bottom, 6)
             if let item = entry.items.first {
                 Text(item.title)
                     .font(.headline)
@@ -152,6 +168,7 @@ struct DeadlinesWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Deadlines")
                 .font(.headline)
+                .padding(.bottom, 6)
             if entry.items.isEmpty {
                 Text("Nothing coming up.")
                     .font(.subheadline)
@@ -182,6 +199,7 @@ struct DeadlinesWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Deadlines")
                 .font(.headline)
+                .padding(.bottom, 6)
             if entry.items.isEmpty {
                 Text("Nothing coming up.")
                     .font(.subheadline)
