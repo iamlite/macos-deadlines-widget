@@ -97,8 +97,8 @@ struct DeadlinesWidgetView: View {
             return Array(entry.items.prefix(3))
         case .systemLarge:
             return Array(entry.items.prefix(5))
-        case .systemExtraLarge:
-            return Array(entry.items.prefix(7))
+        case .systemExtraLarge, .systemExtraLargePortrait:
+            return entry.items
         default:
             return Array(entry.items.prefix(7))
         }
@@ -107,6 +107,8 @@ struct DeadlinesWidgetView: View {
     var body: some View {
         if family == .systemSmall {
             smallBody
+        } else if family == .systemExtraLarge {
+            wideBody
         } else {
             listBody
         }
@@ -165,6 +167,50 @@ struct DeadlinesWidgetView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding()
     }
+
+    private var firstColumnItems: [Deadline] { Array(visibleItems.prefix(4)) }
+    private var secondColumnItems: [Deadline] { Array(visibleItems.dropFirst(4)) }
+
+    /// Desktop extra large (wide): the complete list in two columns, so
+    /// the width carries full rows — title, course, date, countdown.
+    /// Extra large portrait uses listBody: the same full list, one tall
+    /// stacked column.
+    private var wideBody: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Deadlines")
+                .font(.headline)
+            if entry.items.isEmpty {
+                Text("Nothing coming up.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Spacer()
+            } else {
+                HStack(alignment: .top, spacing: 16) {
+                    wideColumn(items: firstColumnItems)
+                    if !secondColumnItems.isEmpty {
+                        Divider()
+                        wideColumn(items: secondColumnItems)
+                    }
+                }
+                Spacer()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding()
+    }
+
+    private func wideColumn(items: [Deadline]) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(items) { item in
+                DeadlineRow(item: item)
+                if item.id != items.last?.id {
+                    Divider()
+                }
+            }
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
 }
 
 struct DeadlinesWidget: Widget {
@@ -177,7 +223,7 @@ struct DeadlinesWidget: Widget {
         }
         .configurationDisplayName("Deadlines")
         .description("Upcoming assignments, exams and dates, with countdowns.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge, .systemExtraLargePortrait])
     }
 }
 
