@@ -93,6 +93,10 @@ struct DeadlinesWidgetView: View {
         switch family {
         case .systemMedium:
             return Array(entry.items.prefix(3))
+        case .systemLarge:
+            return Array(entry.items.prefix(5))
+        case .systemExtraLarge:
+            return Array(entry.items.prefix(7))
         default:
             return Array(entry.items.prefix(7))
         }
@@ -132,7 +136,7 @@ struct DeadlinesWidget: Widget {
         }
         .configurationDisplayName("Deadlines")
         .description("Upcoming assignments, exams and dates, with countdowns.")
-        .supportedFamilies([.systemMedium, .systemLarge])
+        .supportedFamilies([.systemMedium, .systemLarge, .systemExtraLarge])
     }
 }
 
