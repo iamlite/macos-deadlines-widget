@@ -168,7 +168,7 @@ struct DeadlinesWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Deadlines")
                 .font(.headline)
-                .padding(.bottom, 6)
+                .padding(.bottom, 14)
             if entry.items.isEmpty {
                 Text("Nothing coming up.")
                     .font(.subheadline)
@@ -199,7 +199,7 @@ struct DeadlinesWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Deadlines")
                 .font(.headline)
-                .padding(.bottom, 6)
+                .padding(.bottom, 14)
             if entry.items.isEmpty {
                 Text("Nothing coming up.")
                     .font(.subheadline)
