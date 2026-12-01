@@ -91,6 +91,8 @@ struct DeadlinesWidgetView: View {
 
     private var visibleItems: [Deadline] {
         switch family {
+        case .systemSmall:
+            return Array(entry.items.prefix(1))
         case .systemMedium:
             return Array(entry.items.prefix(3))
         case .systemLarge:
@@ -103,6 +105,45 @@ struct DeadlinesWidgetView: View {
     }
 
     var body: some View {
+        if family == .systemSmall {
+            smallBody
+        } else {
+            listBody
+        }
+    }
+
+    /// Desktop small: just the next deadline and its countdown.
+    private var smallBody: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Next deadline")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            if let item = entry.items.first {
+                Text(item.title)
+                    .font(.headline)
+                    .lineLimit(2)
+                Text(item.course)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                Text(item.date, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                Spacer()
+                CountdownText(date: item.date)
+            } else {
+                Text("Nothing coming up.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Spacer()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding()
+    }
+
+    private var listBody: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Deadlines")
                 .font(.headline)
@@ -136,7 +177,7 @@ struct DeadlinesWidget: Widget {
         }
         .configurationDisplayName("Deadlines")
         .description("Upcoming assignments, exams and dates, with countdowns.")
-        .supportedFamilies([.systemMedium, .systemLarge, .systemExtraLarge])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge])
     }
 }
 
