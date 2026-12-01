@@ -1,0 +1,141 @@
+import WidgetKit
+import SwiftUI
+
+struct DeadlineEntry: TimelineEntry {
+    let date: Date
+    let items: [Deadline]
+}
+
+struct Provider: TimelineProvider {
+    func placeholder(in context: Context) -> DeadlineEntry {
+        DeadlineEntry(date: Date(), items: DeadlineStore.upcoming(DeadlineStore.bundled()))
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (DeadlineEntry) -> Void) {
+        Task {
+            let items = await DeadlineStore.fetch()
+            completion(DeadlineEntry(date: Date(), items: items))
+        }
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<DeadlineEntry>) -> Void) {
+        Task {
+            let fetched = await DeadlineStore.fetch()
+            let now = Date()
+            var entries: [DeadlineEntry] = []
+            // Hourly entries so items drop off and countdowns rebase through the day.
+            for hourOffset in 0..<8 {
+                guard let entryDate = Calendar.current.date(byAdding: .hour, value: hourOffset, to: now) else { continue }
+                entries.append(DeadlineEntry(date: entryDate,
+                                             items: DeadlineStore.upcoming(fetched, now: entryDate)))
+            }
+            if entries.isEmpty {
+                entries.append(DeadlineEntry(date: now, items: fetched))
+            }
+            completion(Timeline(entries: entries, policy: .atEnd))
+        }
+    }
+}
+
+/// Live-updating countdown: a ticking timer inside the final 24 hours,
+/// a self-updating relative label before that.
+struct CountdownText: View {
+    let date: Date
+
+    var body: some View {
+        if date.timeIntervalSinceNow > 0 && date.timeIntervalSinceNow < 24 * 3600 {
+            Text(timerInterval: Date.now...date, countsDown: true, showsHours: true)
+                .font(.callout)
+                .fontWeight(.bold)
+                .monospacedDigit()
+        } else if date.timeIntervalSinceNow <= 0 {
+            Text("Today")
+                .font(.callout)
+                .fontWeight(.bold)
+        } else {
+            Text(date, style: .relative)
+                .font(.callout)
+                .fontWeight(.bold)
+        }
+    }
+}
+
+struct DeadlineRow: View {
+    let item: Deadline
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(item.title)
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                Text(item.course)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                Text(item.date, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute())
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 4)
+            CountdownText(date: item.date)
+        }
+    }
+}
+
+struct DeadlinesWidgetView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: DeadlineEntry
+
+    private var visibleItems: [Deadline] {
+        switch family {
+        case .systemMedium:
+            return Array(entry.items.prefix(3))
+        default:
+            return Array(entry.items.prefix(7))
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Deadlines")
+                .font(.headline)
+            if entry.items.isEmpty {
+                Text("Nothing coming up.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Spacer()
+            } else {
+                ForEach(visibleItems) { item in
+                    DeadlineRow(item: item)
+                    if item.id != visibleItems.last?.id {
+                        Divider()
+                    }
+                }
+                Spacer()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding()
+    }
+}
+
+struct DeadlinesWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "DeadlinesWidget", provider: Provider()) { entry in
+            DeadlinesWidgetView(entry: entry)
+        }
+        .configurationDisplayName("Deadlines")
+        .description("Upcoming assignments, exams and dates, with countdowns.")
+        .supportedFamilies([.systemMedium, .systemLarge])
+    }
+}
+
+@main
+struct DeadlinesWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        DeadlinesWidget()
+    }
+}
