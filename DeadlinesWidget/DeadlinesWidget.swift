@@ -126,6 +126,9 @@ struct DeadlinesWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "DeadlinesWidget", provider: Provider()) { entry in
             DeadlinesWidgetView(entry: entry)
+                .containerBackground(for: .widget) {
+                    Color(nsColor: .windowBackgroundColor)
+                }
         }
         .configurationDisplayName("Deadlines")
         .description("Upcoming assignments, exams and dates, with countdowns.")
