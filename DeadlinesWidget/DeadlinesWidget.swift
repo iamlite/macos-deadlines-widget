@@ -43,20 +43,20 @@ struct CountdownText: View {
     let date: Date
 
     var body: some View {
-        if date.timeIntervalSinceNow > 0 && date.timeIntervalSinceNow < 24 * 3600 {
-            Text(timerInterval: Date.now...date, countsDown: true, showsHours: true)
-                .font(.callout)
-                .fontWeight(.bold)
-                .monospacedDigit()
-        } else if date.timeIntervalSinceNow <= 0 {
-            Text("Today")
-                .font(.callout)
-                .fontWeight(.bold)
-        } else {
-            Text(date, style: .relative)
-                .font(.callout)
-                .fontWeight(.bold)
+        Group {
+            if date.timeIntervalSinceNow > 0 && date.timeIntervalSinceNow < 24 * 3600 {
+                Text(timerInterval: Date.now...date, countsDown: true, showsHours: true)
+            } else if date.timeIntervalSinceNow <= 0 {
+                Text("Today")
+            } else {
+                Text(date, style: .relative)
+            }
         }
+        .font(.callout)
+        .fontWeight(.bold)
+        .monospacedDigit()
+        .multilineTextAlignment(.trailing)
+        .fixedSize()
     }
 }
 
@@ -79,9 +79,10 @@ struct DeadlineRow: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
-            Spacer(minLength: 4)
+            Spacer(minLength: 8)
             CountdownText(date: item.date)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -134,6 +135,7 @@ struct DeadlinesWidgetView: View {
                     .lineLimit(1)
                 Spacer()
                 CountdownText(date: item.date)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             } else {
                 Text("Nothing coming up.")
                     .font(.subheadline)
